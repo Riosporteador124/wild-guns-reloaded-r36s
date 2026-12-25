@@ -14,6 +14,20 @@ Adquiere [Wild Guns Reloaded en Steam](https://store.steampowered.com/app/585910
 
 > **Antes de empezar** · Guarda los originales en tu PC. Tras verificar la instalación, la consola elimina los archivos usados de gamedata. Conserva wildgunsreload/game/data/ para proteger tus partidas.
 
+## Código del adaptador
+
+[Explorar el código en GitHub](src/) · [Wild Guns Reloaded.sh](src/Wild%20Guns%20Reloaded.sh)
+
+Las herramientas de Python preparan los recursos y shaders de Unity. Los archivos C# adaptan el modo local y los controles.
+
+- [portcompat.sh](src/wildgunsreload/compat/portcompat.sh)
+- [LocalPlatform.cs](src/wildgunsreload/source/LocalPlatform.cs)
+- [unity55_shaders.py](src/wildgunsreload/tools/unity55_shaders.py)
+- [preparar.py](src/wildgunsreload/tools/preparar.py)
+- [port_clocks.py](src/wildgunsreload/port_clocks.py)
+
+La carpeta `src/` reúne los archivos de código disponibles en el paquete de distribución. Es una publicación parcial. Faltan componentes para recompilar el port completo desde cero. Para jugar, descarga el ZIP de [Releases](https://github.com/Riosporteador124/wild-guns-reloaded-r36s/releases/latest) y usa tu propia copia del juego.
+
 ## Instalación
 
 1. Extrae wild-guns-reloaded-r36s.zip en ports/ de la microSD. Deja Wild Guns Reloaded.sh junto a wildgunsreload/.

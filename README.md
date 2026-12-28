@@ -2,17 +2,19 @@
 
 ![Wild Guns Reloaded · Dani](wild-guns-reloaded.webp)
 
-**[Descargar wild-guns-reloaded-r36s.zip](https://github.com/Riosporteador124/wild-guns-reloaded-r36s/releases/download/r36s-2026-12-23/wild-guns-reloaded-r36s.zip)** · [Releases](https://github.com/Riosporteador124/wild-guns-reloaded-r36s/releases) · [SHA-256](SHA256SUMS.txt)
+**[Descargar wild-guns-reloaded-r36s.zip](https://github.com/Riosporteador124/wild-guns-reloaded-r36s/releases/download/r36s-2026-12-28/wild-guns-reloaded-r36s.zip)** · [Releases](https://github.com/Riosporteador124/wild-guns-reloaded-r36s/releases) · [SHA-256](SHA256SUMS.txt)
 
 [Controles](#controles) · [Rendimiento](#rendimiento) · [Ayuda](#ayuda) · [Licencia MIT](LICENSE)
 
-**Probado por Dani en dArkOSRE, dArkOSClone, dArkOSEN y ArkOSClone.**
+**v4 · Pantalla completa · Paquete del 28 de diciembre de 2026** · [Versión anterior](https://github.com/Riosporteador124/wild-guns-reloaded-r36s/releases/tag/r36s-2026-12-23)
+
+PortCompat contempla **DavOS**, ArkOSClone, dArkOSClone, dArkOS RE y dArkOS EN. La compatibilidad depende del kernel y del controlador gráfico. Falta validar esta entrega en todos los equipos. Dani registró pruebas anteriores en dArkOS RE, dArkOSClone, dArkOS EN y ArkOSClone. La instalación completa de este paquete sigue pendiente de prueba física.
 
 Adquiere [Wild Guns Reloaded en Steam](https://store.steampowered.com/app/585910/Wild_Guns_Reloaded/). Necesitas tu propia copia original. El ZIP del adaptador no incluye el juego.
 
 **Versión requerida** · Windows x86 · Unity 5.5.0f3 Mono
 
-> **Antes de empezar** · Guarda los originales en tu PC. Tras verificar la instalación, la consola elimina los archivos usados de gamedata. Conserva wildgunsreload/game/data/ para proteger tus partidas.
+> **Guarda los originales fuera de `gamedata/` y respalda tus partidas.** Tanto en Windows como en consola, el preparador elimina las copias utilizadas después de verificar la instalación. Si falla o se cancela, conserva los archivos para reanudar. Consulta `reports/source-cleanup.json` en la carpeta del port.
 
 ## Código del adaptador
 
@@ -34,6 +36,10 @@ La carpeta `src/` reúne los archivos de código disponibles en el paquete de di
 2. En ports/wildgunsreload/gamedata/ coloca los datos de tu copia original. Copia una sola carpeta WildGunsReloaded_Data o un ZIP, RAR o 7Z que la contenga.
 3. Reserva 1,2 GB adicionales. Conecta la consola a Internet para obtener los módulos oficiales de Unity durante el primer inicio.
 4. Abre Ports → Wild Guns Reloaded y espera a que termine la preparación. Si la cancelas, abre el port de nuevo para continuar.
+
+### Preparación en Windows y actualización
+
+En Windows x64, ejecuta `wildgunsreload/Preparar en Windows.cmd`. Copia la carpeta preparada con `game/` y el lanzador a Ports. Si ya usabas el adaptador, respalda `wildgunsreload/game/data/` antes de extraer encima. En el primer arranque se actualiza `wildguns.apk` a v4. La imagen llena el panel y puede verse estirada si cambia la proporción.
 
 ### Preparación sin conexión
 
@@ -108,6 +114,13 @@ Si no reconoce los datos, deja una sola copia de WildGunsReloaded_Data. Si usas 
 
 Si regresa al menú, revisa ports/wildgunsreload/log.txt antes de volver a abrirlo. Compara la versión con wildgunsreload/VERSION REQUERIDA.txt. Al informar de un error, indica tu sistema, en qué paso ocurrió y el último mensaje del registro.
 
+## Contribuidores
+
+- **[Dani](https://github.com/Riosporteador124)** · Autor de la adaptación.
+- **ChatGPT y Gemini** · Herramientas de IA de apoyo al proyecto PortsDani.
+
 ## Licencia
+
+[Avisos de componentes de terceros](avisos/)
 
 La [licencia MIT](LICENSE) cubre el código original y la documentación de Dani. El juego, sus recursos, las marcas y los componentes de terceros conservan sus propias condiciones.

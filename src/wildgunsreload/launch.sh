@@ -114,6 +114,8 @@ fi
 export ANDROID_SLES_APLAY_DEVICES=${ANDROID_SLES_APLAY_DEVICES:-"default plughw:0,0"}
 printf '[wildguns/audio] salida=%s SDL=%s ALSA=%s\n' "${ANDROID_SLES_OUTPUT:-auto}" "${SDL_AUDIODRIVER:-auto}" "$ANDROID_SLES_APLAY_DEVICES"
 
+source "$root/compat/portlibs.sh" || exit 4
+source "$root/compat/armhf-graphics.sh" || exit 4
 child= exit_watcher= clock_guard= clock_started=0
 run_clocks(){
     [[ -x $watch_python && -f $root/port_clocks.py ]] || return 0
@@ -144,6 +146,7 @@ cleanup(){
     if [[ $clock_started == 1 ]]; then
         run_clocks restore || true
     fi
+    pc32_release_graphics
     portcompat_finish
     printf 'exit=%s\n' "$result"
     exit "$result"
@@ -159,6 +162,11 @@ if [[ ${WILDGUNS_STOCK_PROFILE:-1} == 1 && -x $watch_python && -f $root/port_clo
 fi
 
 portcompat_before_exec "$host" || true
+if pc32_prepare "$game/lib${system_path:+:$system_path}"; then
+    game_path=$pc32_game_path
+    private_loader="$root/compat/portlibs/ld-linux-armhf.so.3"
+    use_private=1
+fi
 (
     cd -- "$game" || exit 2
     export PATH="$audio_path"

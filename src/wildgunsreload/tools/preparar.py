@@ -14,7 +14,7 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 import sys
-sys.path.insert(0,str(HERE.parent))
+sys.path[:0]=[str(HERE), str(HERE.parent)]
 from cleanup_sources import wild_install
 DATA_NAME = 'WildGunsReloaded_Data'
 UNITY_EXE = 'UnitySetup-Android-Support-for-Editor-5.5.0f3.exe'
@@ -55,7 +55,7 @@ def find_input(folder):
 
 
 def archive_files(archive, manifest):
-    tool = str(HERE / '7zz')
+    tool = str(HERE / ('windows/7zip/7z.exe' if os.name == 'nt' else '7zz'))
     listing = subprocess.check_output([tool, 'l', '-ba', '-slt', '-sccUTF-8', '--', str(archive)],
                                       encoding='utf-8', errors='strict')
     matches = {}
@@ -129,23 +129,32 @@ def engine(root, work, hashes):
 
 
 def patch_managed(source, work, hashes):
-    dotnet = work / 'dotnet'
-    archive = HERE / 'dotnet-runtime.tar.gz'
-    if digest(archive, 'sha512') != hashes['dotnet_sha512']:
-        raise ValueError('El runtime del preparador no coincide con la distribución de Microsoft.')
-    dotnet.mkdir(exist_ok=True)
-    with tarfile.open(archive) as package:
-        package.extractall(dotnet, filter='data')
+    if os.name == 'nt':
+        dotnet_bin = HERE / 'windows/dotnet/dotnet.exe'
+    else:
+        dotnet = work / 'dotnet'
+        archive = HERE / 'dotnet-runtime.tar.gz'
+        if digest(archive, 'sha512') != hashes['dotnet_sha512']:
+            raise ValueError('El runtime del preparador no coincide con la distribución de Microsoft.')
+        dotnet.mkdir(exist_ok=True)
+        with tarfile.open(archive) as package:
+            package.extractall(dotnet, filter='data')
+        dotnet_bin = dotnet / 'dotnet'
     result = work / DLL
     patch = HERE / 'managed'
     env = dict(os.environ, DOTNET_SYSTEM_GLOBALIZATION_INVARIANT='1', DOTNET_CLI_TELEMETRY_OPTOUT='1',
                DOTNET_NOLOGO='1', DOTNET_CLI_HOME=str(work))
-    subprocess.run([str(dotnet/'dotnet'), str(patch/'PatchManaged.dll'), str(source/'Managed'/DLL),
+    subprocess.run([str(dotnet_bin), str(patch/'PatchManaged.dll'), str(source/'Managed'/DLL),
                     str(patch/HELPER), str(result)], env=env, check=True)
     return result, patch / HELPER
 
 
 def install(root):
+    if os.name == 'nt' and (root / 'game/installed.json').is_file():
+        if not all((root/'game'/n).is_file() for n in ['wildguns.apk','lib/libmain.so','lib/libunity.so','lib/libmono.so']):
+            raise ValueError('La instalacion anterior esta incompleta. Conserva game/data.')
+        status(100,'DATOS YA PREPARADOS','',1)
+        return
     source = find_input(root / 'gamedata')
     manifest = json.loads((HERE / 'inputs.json').read_text(encoding='utf-8'))
     work = root / '.preparacion'
@@ -177,7 +186,7 @@ def install(root):
     if conversion.get('input') != identity or not (converted / 'globalgamemanagers').is_file():
         status(49, 'CONVIRTIENDO LOS SHADERS A GLES3', 'CONSERVANDO LAS TEXTURAS')
         shutil.copytree(original, converted, dirs_exist_ok=True)
-        with Translator(str(HERE / 'pmhlslcc')) as translator:
+        with Translator(str(HERE / ('windows/pmhlslcc.exe' if os.name == 'nt' else 'pmhlslcc'))) as translator:
             report = convert_shaders(original, converted, translator)
         write_atomic(shader_checkpoint, json.dumps({'input': identity, 'report': report}))
 
@@ -218,7 +227,7 @@ def install(root):
                                        (HERE / 'managed' / 'PatchManaged.dll').read_bytes()))
     write_atomic(game / 'installed.json', json.dumps({'recipe': manifest['recipe'], 'version': VERSION}))
     shutil.rmtree(work)
-    status(100, 'INSTALACION COMPLETA', 'ABRIENDO WILD GUNS RELOADED', 1)
+    status(100, 'INSTALACION COMPLETA', 'DATOS LISTOS' if os.name == 'nt' else 'ABRIENDO WILD GUNS RELOADED', 1)
 
 
 def main():

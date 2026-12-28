@@ -1,22 +1,31 @@
-# Wild Guns Reloaded · R36S
+<h1 align="center">Wild Guns Reloaded</h1>
+<p align="center"><strong>Port por Dani · R36S</strong><br>PC · v4 · ≈ 52,4 FPS estimados</p>
+<p align="center">
+  <a href="https://github.com/Riosporteador124/wild-guns-reloaded-r36s/releases/tag/r36s-2026-12-28"><img src="wild-guns-reloaded.webp" width="760" alt="Wild Guns Reloaded · Dani"></a>
+</p>
+<p align="center">
+  <a href="https://github.com/Riosporteador124/wild-guns-reloaded-r36s/releases/download/r36s-2026-12-28/wild-guns-reloaded-r36s.zip"><img src="https://img.shields.io/badge/Descargar_port-ZIP-c81f35?style=for-the-badge" alt="Descargar port en ZIP"></a>
+  <a href="https://riosporteador124.github.io/ports-by-dani/#ports"><img src="https://img.shields.io/badge/Ports_by_Dani-Catálogo-24292f?style=for-the-badge" alt="Catálogo de Ports by Dani"></a>
+</p>
+<p align="center"><a href="#instalación">Instalación</a> · <a href="#controles">Controles</a> · <a href="#ayuda">Ayuda</a> · <a href="https://github.com/Riosporteador124/wild-guns-reloaded-r36s/releases/tag/r36s-2026-12-28">Ver release</a></p>
 
-![Wild Guns Reloaded · Dani](wild-guns-reloaded.webp)
+**Sistemas compatibles según Dani** · dArkOSClone · ArkOSClone · dArkOSRE · dArkOSEN · DavOS
 
-**[Descargar wild-guns-reloaded-r36s.zip](https://github.com/Riosporteador124/wild-guns-reloaded-r36s/releases/download/r36s-2026-12-28/wild-guns-reloaded-r36s.zip)** · [Releases](https://github.com/Riosporteador124/wild-guns-reloaded-r36s/releases) · [SHA-256](SHA256SUMS.txt)
+[SHA-256](SHA256SUMS.txt)
 
-[Controles](#controles) · [Rendimiento](#rendimiento) · [Ayuda](#ayuda) · [Licencia MIT](LICENSE)
+[Rendimiento](#rendimiento) · [Licencia MIT](LICENSE)
 
 **v4 · Pantalla completa · Paquete del 28 de diciembre de 2026** · [Versión anterior](https://github.com/Riosporteador124/wild-guns-reloaded-r36s/releases/tag/r36s-2026-12-23)
 
 PortCompat contempla **DavOS**, ArkOSClone, dArkOSClone, dArkOS RE y dArkOS EN. La compatibilidad depende del kernel y del controlador gráfico. Falta validar esta entrega en todos los equipos. Dani registró pruebas anteriores en dArkOS RE, dArkOSClone, dArkOS EN y ArkOSClone. La instalación completa de este paquete sigue pendiente de prueba física.
 
-Adquiere [Wild Guns Reloaded en Steam](https://store.steampowered.com/app/585910/Wild_Guns_Reloaded/). Necesitas tu propia copia original. El ZIP del adaptador no incluye el juego.
+Adquiere [Wild Guns Reloaded en Steam](https://store.steampowered.com/app/585910/Wild_Guns_Reloaded/). Necesitas tu propia copia original. El ZIP del port no incluye el juego.
 
 **Versión requerida** · Windows x86 · Unity 5.5.0f3 Mono
 
 > **Guarda los originales fuera de `gamedata/` y respalda tus partidas.** Tanto en Windows como en consola, el preparador elimina las copias utilizadas después de verificar la instalación. Si falla o se cancela, conserva los archivos para reanudar. Consulta `reports/source-cleanup.json` en la carpeta del port.
 
-## Código del adaptador
+## Código del port
 
 [Explorar el código en GitHub](src/) · [Wild Guns Reloaded.sh](src/Wild%20Guns%20Reloaded.sh)
 
@@ -39,7 +48,7 @@ La carpeta `src/` reúne los archivos de código disponibles en el paquete de di
 
 ### Preparación en Windows y actualización
 
-En Windows x64, ejecuta `wildgunsreload/Preparar en Windows.cmd`. Copia la carpeta preparada con `game/` y el lanzador a Ports. Si ya usabas el adaptador, respalda `wildgunsreload/game/data/` antes de extraer encima. En el primer arranque se actualiza `wildguns.apk` a v4. La imagen llena el panel y puede verse estirada si cambia la proporción.
+En Windows x64, ejecuta `wildgunsreload/Preparar en Windows.cmd`. Copia la carpeta preparada con `game/` y el lanzador a Ports. Si ya usabas el port, respalda `wildgunsreload/game/data/` antes de extraer encima. En el primer arranque se actualiza `wildguns.apk` a v4. La imagen llena el panel y puede verse estirada si cambia la proporción.
 
 ### Preparación sin conexión
 
@@ -92,9 +101,9 @@ Mediciones de la revisión v4 anteriores al ajuste de pantalla completa. Durante
 
 ## Cómo se adaptó
 
-El adaptador prepara los recursos de Unity para Linux ARM64 con cargador ARMv7, SDL2 y OpenGL ES 3. La imagen ocupa todo el panel y conserva el encuadre. El modo local guarda partidas y clasificaciones en game/data.
+El port prepara los recursos de Unity para Linux ARM64 con cargador ARMv7, SDL2 y OpenGL ES 3. La imagen ocupa todo el panel y conserva el encuadre. El modo local guarda partidas y clasificaciones en game/data.
 
-El adaptador traduce las entradas del mando a las acciones del juego. El progreso y las clasificaciones se guardan en la microSD.
+El port traduce las entradas del mando a las acciones del juego. El progreso y las clasificaciones se guardan en la microSD.
 
 ## Ayuda
 

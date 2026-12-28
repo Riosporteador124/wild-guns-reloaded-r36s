@@ -87,17 +87,7 @@ Las letras corresponden al mando Xbox del manual de PC. Guíate por la posición
 
 ## Rendimiento
 
-Mediciones de la revisión v4 anteriores al ajuste de pantalla completa. Durante las cargas se observaron caídas breves de 1,1 a 1,4 segundos.
-
-| Escena | FPS registrados |
-| --- | --- |
-| Carson City 1-1 | 55,2 · entre 44,8 y 56,9 con explosiones |
-| Primer jefe | 56,8 |
-| Fase 2 | 58,5–59,7 |
-| Fase 3 | 59,1 |
-| Fase 6-2 | 37,3 |
-| Jefe de la fase 6 | 39 |
-| Jefe final | 60,2 |
+**≈ 52,4 FPS estimados** en R36S con la versión v4. Las mediciones son previas al ajuste de pantalla completa. Durante las cargas se observaron pausas de 1,1 a 1,4 segundos.
 
 ## Cómo se adaptó
 
